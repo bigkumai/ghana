@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Law Blog - Apuri And Stephen LawFirm</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {margin:0; padding:0; box-sizing:border-box;}
+    body {
+      font-family: "Inter", sans-serif;
+      background: #fff;
+      color: #121212;
+      line-height: 1.6;
+    }
+/* ANIMATIONS */
+.fade-in {
+  animation: fadeIn 2s ease forwards;
+  opacity: 0;
+}
+
+.slide-in {
+  animation: slideIn 2.5s ease forwards;
+  opacity: 0;
+}
+
+.hover-up {
+  transition: all 0.7s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(100px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+  header {background:#1c1c1c; position:fixed; width:100%; top:0; z-index:1000;}
+    
+    .logo {
+      font-size: 3rem;
+      font-weight: bold;
+      text-decoration: none;
+      color: #fff;
+      font-family: "Times New Roman", serif;
+    }
+   .nav-container {display:flex; justify-content:space-between; align-items:center; height:70px;}
+.logo {font-size:1rem; font-weight:bold;}
+nav ul {display:flex; list-style:none;}
+nav ul li {margin-left:25px;}
+nav ul li a {text-decoration:none; color:#fff; font-weight:500; position:relative; transition:color 0.3s;}
+nav ul li a::after {content:''; position:absolute; width:0; height:2px; background:#00bcd4; left:0; bottom:-4px; transition:0.3s;}
+nav ul li a:hover::after {width:100%;}
+.hamburger {display:none; font-size:1.5rem; cursor:pointer;}
+.hero {display:flex; justify-content:center; align-items:center; width: 100%; height:100vh; padding:0 50px; background:linear-gradient(rgba(0, 0, 0, 0.125),rgba(0, 0, 0, 0.136)), url('IMG/legal.jpg') center/cover no-repeat;}
+.hero-content {max-width:600px; padding: 20px;border-radius:8px ;}
+    /* HERO */
+    .hero {
+      height: 65vh;
+      background: url("IMG/legal.jpg") 
+                  center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      color: #fff;
+      max-width: 850px;
+      padding: 20px;
+    }
+    .hero-content h1 {
+      font-size: 3.8rem;
+      font-family: "Times New Roman", serif;
+      margin-bottom: 15px;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      opacity: 0.85;
+    }
+
+    /* FEATURED */
+    .featured {
+      max-width: 1200px;
+      margin: -80px auto 80px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 40px;
+    }
+    .featured-card {
+      position: relative;
+      background: rgba(255,255,255,0.05);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 1s, box-shadow 0.4s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    }
+    .featured-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 12px 25px rgba(0,0,0,0.8);
+    }
+    .featured-card img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      transition: transform 1s ease;
+    }
+    .featured-card:hover img {
+      transform: scale(1.07);
+    }
+    .featured-content {
+      padding: 25px;
+    }
+    .featured-content span {
+      font-size: 0.9rem;
+      color: #bbb;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .featured-content h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      font-family: "Times New Roman", serif;
+    }
+    .featured-content p { opacity: 0.8; }
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 24px;
+      border-radius: 30px;
+      background: #fff;
+      color: #000;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.9s;
+    }
+    .btn:hover { background: #3cbdbf; }
+
+    /* BLOG GRID */
+    .blog-grid {
+      max-width: 1200px;
+      margin: 0 auto 100px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 35px;
+      transition: 1s;
+    }
+    .blog-post {
+      background: rgba(255,255,255,0.05);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.4s, box-shadow 0.4s;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: 0.9s;
+    }
+    .blog-post:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px rgba(0,0,0,0.7);
+    }
+    .blog-post img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+    .blog-post:hover img { transform: scale(1.06); }
+    .blog-content {
+      padding: 20px;
+      flex: 1;
+    }
+    .blog-content span {
+      font-size: 0.85rem;
+      color: #bbb;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .blog-content h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      font-family: "Times New Roman", serif;
+    }
+    .blog-content p { opacity: 0.8; }
+
+    /* FOOTER */
+    footer {
+      background: #111;
+      padding: 40px 20px;
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    footer p { opacity: 0.7; margin-bottom: 15px; }
+    .socials a {
+      color: #fff;
+      margin: 0 10px;
+      font-size: 1.3rem;
+      transition: color 0.3s;
+    }
+    .socials a:hover { color: #bbb; }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+ <header>
+    <div class="container nav-container">
+        <div class="logo">Apuri and Stephen LawFirm</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="team.html">Team</a></li>
+                <li><a href="services.html">Our Services</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </div>
+</header>
+
+
+
+  <!-- HERO -->
+  <section class="hero fade-in">
+    <div class="hero-content">
+      <h1>Legal Insights & Updates</h1>
+      <p>Stay ahead with expert commentary on law, business, and justice.</p>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="featured slide-in">
+    <div class="featured-card">
+      <img src="IMG/law.jpg" alt="Corporate Law">
+      <div class="featured-content">
+        <span>Corporate Law • Sept 2025</span>
+        <h2>Understanding Modern Corporate Litigation</h2>
+        <p>Our experts break down the latest corporate law changes and how they affect businesses worldwide.</p>
+        <a href="#" class="btn">Read More</a>
+      </div>
+    </div>
+    <div class="featured-card">
+      <img src="IMG/tech.jpg" alt="Justice System">
+      <div class="featured-content">
+        <span>Criminal Law • Sept 2025</span>
+        <h2>The Evolution of the Justice System</h2>
+        <p>A closer look at how modern courts are adapting to new challenges in justice and security.</p>
+        <a href="#" class="btn">Read More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG GRID -->
+  <section class="blog-grid fade-in">
+    <div class="blog-post">
+      <img src="IMG/blog.jpg" alt="Family Law">
+      <div class="blog-content">
+        <span>Family Law • Sept 2025</span>
+        <h3>New Horizons in Family Law</h3>
+        <p>Exploring key reforms in custody and divorce settlements shaping family law practice.</p>
+      </div>
+    </div>
+    <div class="blog-post">
+      <img src="IMG/tech.jpg" alt="Legal Tech">
+      <div class="blog-content">
+        <span>Legal Tech • Sept 2025</span>
+        <h3>Technology Reshaping the Law Industry</h3>
+        <p>How AI and automation are transforming case management and client relationships.</p>
+      </div>
+    </div>
+    <div class="blog-post">
+      <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?auto=format&fit=crop&w=800&q=80" alt="Courtroom">
+      <div class="blog-content">
+        <span>Court • Aug 2025</span>
+        <h3>Inside the Modern Courtroom</h3>
+        <p>A deep dive into how digital evidence and online hearings are changing the court experience.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Apuri And Stephen LawFirm. All Rights Reserved.</p>
+    
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
